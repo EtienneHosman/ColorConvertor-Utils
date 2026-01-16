@@ -29,6 +29,10 @@ export const HexFormat: ColorFormat = {
         ? parseInt(hex.slice(6, 8), 16) / 255
         : 1
 
+    if (isNaN(r) || isNaN(g) || isNaN(b) || isNaN(a)) {
+      return null
+    }
+
     return { r, g, b, a }
   },
 
