@@ -2,19 +2,16 @@ import type { Color } from './types'
 
 const WHITE: Color = { r: 255, g: 255, b: 255, a: 1 }
 
-// Lays a see-through colour over an opaque one, giving the opaque colour the eye ends up seeing
 export function composite(top: Color, bottom: Color): Color {
   const mix = (t: number, b: number) => t * top.a + b * (1 - top.a)
   return { r: mix(top.r, bottom.r), g: mix(top.g, bottom.g), b: mix(top.b, bottom.b), a: 1 }
 }
 
-// sRGB channel (0-255) to linear light, as WCAG 2 defines it
 function linear(value: number): number {
   const s = value / 255
   return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
 }
 
-// WCAG 2 relative luminance of an opaque colour: 0 is black, 1 is white
 export function luminance({ r, g, b }: Color): number {
   return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
 }
@@ -28,7 +25,6 @@ export function contrastRatio(text: Color, background: Color): number {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
 }
 
-// The WCAG 2 success criteria a colour pair can meet, with the ratio each one asks for
 export const WCAG_CHECKS = [
   { id: 'aaNormal', min: 4.5 },
   { id: 'aaaNormal', min: 7 },
